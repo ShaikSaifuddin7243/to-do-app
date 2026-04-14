@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusFlow To-Do</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="card">
+        <header class="header">
+          <div>
+            <p class="eyebrow">Daily Planner</p>
+            <h1>FocusFlow To-Do</h1>
+          </div>
+          <button id="clearCompletedBtn" class="ghost-btn">Clear Completed</button>
+        </header>
+
+        <form id="todoForm" class="todo-form">
+          <input id="titleInput" type="text" placeholder="What needs to get done?" maxlength="140" required />
+          <input id="descriptionInput" type="text" placeholder="Optional notes..." maxlength="500" />
+          <button type="submit">Add Task</button>
+        </form>
+
+        <section class="toolbar">
+          <div class="filters" role="group" aria-label="Task filters">
+            <button data-filter="all" class="filter-btn active">All</button>
+            <button data-filter="active" class="filter-btn">Active</button>
+            <button data-filter="completed" class="filter-btn">Completed</button>
+          </div>
+          <input id="searchInput" type="search" placeholder="Search tasks" maxlength="140" />
+        </section>
+
+        <section id="stats" class="stats">0 total • 0 active • 0 completed</section>
+
+        <ul id="todoList" class="todo-list"></ul>
+        <p id="emptyState" class="empty-state hidden">No tasks match this view. Add one above.</p>
+      </section>
+    </main>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
