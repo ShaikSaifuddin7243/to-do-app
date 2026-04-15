@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: focusflow-todo
+    name: focusflow-planner
     runtime: python
     rootDir: .
     plan: free

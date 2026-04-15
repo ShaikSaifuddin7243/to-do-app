@@ -3,39 +3,93 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FocusFlow To-Do</title>
+    <title>FocusFlow Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/static/style.css" />
   </head>
   <body>
-    <main class="app-shell">
-      <section class="card">
-        <header class="header">
-          <div>
-            <p class="eyebrow">Daily Planner</p>
-            <h1>FocusFlow To-Do</h1>
-          </div>
-          <button id="clearCompletedBtn" class="ghost-btn">Clear Completed</button>
+    <div class="aurora"></div>
+    <main class="layout">
+      <section class="panel composer">
+        <header class="title-block">
+          <p class="kicker">FocusFlow</p>
+          <h1>Plan It. Prioritize It. Finish It.</h1>
+          <p class="subtitle">Beautiful task management with scheduling, reminders, and repeat cycles.</p>
         </header>
 
         <form id="todoForm" class="todo-form">
-          <input id="titleInput" type="text" placeholder="What needs to get done?" maxlength="140" required />
-          <input id="descriptionInput" type="text" placeholder="Optional notes..." maxlength="500" />
-          <button type="submit">Add Task</button>
-        </form>
+          <input id="titleInput" type="text" placeholder="Task title" maxlength="140" required />
+          <textarea id="descriptionInput" placeholder="Notes or details" maxlength="500"></textarea>
 
-        <section class="toolbar">
+          <div class="field-grid">
+            <label>
+              Priority
+              <select id="priorityInput">
+                <option value="high">High</option>
+                <option value="medium" selected>Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+
+            <label>
+              Due Date & Time
+              <input id="dueAtInput" type="datetime-local" />
+            </label>
+
+            <label>
+              Reminder
+              <input id="reminderAtInput" type="datetime-local" />
+            </label>
+
+            <label>
+              Repeat
+              <select id="repeatRuleInput">
+                <option value="none" selected>No Repeat</option>
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button id="submitBtn" type="submit">Add Task</button>
+            <button id="cancelEditBtn" class="ghost hidden" type="button">Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel list-panel">
+        <header class="toolbar">
           <div class="filters" role="group" aria-label="Task filters">
             <button data-filter="all" class="filter-btn active">All</button>
             <button data-filter="active" class="filter-btn">Active</button>
             <button data-filter="completed" class="filter-btn">Completed</button>
           </div>
+
+          <div class="sorters">
+            <select id="sortByInput">
+              <option value="created_at" selected>Sort: Newest</option>
+              <option value="due_at">Sort: Due Date</option>
+              <option value="priority">Sort: Priority</option>
+            </select>
+            <select id="sortOrderInput">
+              <option value="desc" selected>Descending</option>
+              <option value="asc">Ascending</option>
+            </select>
+          </div>
+        </header>
+
+        <div class="search-row">
           <input id="searchInput" type="search" placeholder="Search tasks" maxlength="140" />
-        </section>
+          <button id="clearCompletedBtn" class="ghost" type="button">Clear Completed</button>
+        </div>
 
-        <section id="stats" class="stats">0 total • 0 active • 0 completed</section>
-
+        <section id="stats" class="stats">0 total • 0 active • 0 completed • 0 reminders today</section>
         <ul id="todoList" class="todo-list"></ul>
-        <p id="emptyState" class="empty-state hidden">No tasks match this view. Add one above.</p>
+        <p id="emptyState" class="empty-state hidden">No tasks yet for this view.</p>
       </section>
     </main>
 

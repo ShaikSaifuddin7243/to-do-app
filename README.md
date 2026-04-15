@@ -1,28 +1,20 @@
-# FocusFlow To-Do (FastAPI + MongoDB)
+# FocusFlow Planner (FastAPI + MongoDB)
 
-End-to-end to-do list web app with:
-- Clean frontend UI (HTML/CSS/Vanilla JS)
+End-to-end to-do planner with:
+- Beautiful responsive UI
 - Python backend with FastAPI
 - MongoDB database
-- FastAPI middleware (CORS + request timing + error wrapper)
-
-## Project Structure
-
-- `app/main.py` - FastAPI app setup, middleware, routes, static/template serving
-- `app/api/todos.py` - To-do CRUD API
-- `app/db/mongo.py` - MongoDB connection management
-- `app/models/todo.py` - Pydantic schemas
-- `app/templates/index.html` - UI shell
-- `app/static/style.css` - UI styles
-- `app/static/app.js` - Frontend logic
+- Scheduling, priority, reminders, repeat cycles
 
 ## Features
 
-- Create, edit, toggle complete/incomplete, delete tasks
-- Clear all completed tasks
-- Filter: all / active / completed
-- Search tasks by title and description
-- Responsive clean UI
+- Add, edit, complete, and delete tasks
+- Schedule tasks with due date/time
+- Priority levels: `high`, `medium`, `low`
+- Sort tasks by `created_at`, `due_at`, or `priority`
+- Reminder datetime per task
+- Repeat rules: `none`, `daily`, `weekly`, `monthly`
+- Search + filter (`all`, `active`, `completed`)
 - Health endpoint: `GET /health`
 
 ## Setup
@@ -41,51 +33,39 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-3. Start MongoDB locally (default URI in `.env.example`):
-
-- `mongodb://127.0.0.1:27017`
-
-4. Optional env vars:
+3. Configure env:
 
 ```powershell
-$env:MONGO_URI="mongodb://127.0.0.1:27017"
+$env:MONGO_URI="mongodb+srv://<user>:<password>@<cluster>/<db>?retryWrites=true&w=majority"
 $env:MONGO_DB_NAME="todo_app"
 ```
 
-5. Run app:
+4. Run app:
 
 ```powershell
 uvicorn app.main:app --reload
 ```
 
-6. Open:
+5. Open:
 
 - `http://127.0.0.1:8000`
 
 ## API Endpoints
 
-- `GET /api/todos?filter_by=all|active|completed&q=term`
+- `GET /api/todos?filter_by=all|active|completed&q=term&sort_by=created_at|due_at|priority&sort_order=asc|desc`
+- `GET /api/todos/reminders/upcoming?hours=24`
 - `POST /api/todos`
 - `PUT /api/todos/{todo_id}`
 - `PATCH /api/todos/{todo_id}/toggle`
 - `DELETE /api/todos/{todo_id}`
 - `DELETE /api/todos/completed`
 
-## Deploy To Render
+## Render Deploy
 
-This repository includes a root-level `render.yaml` blueprint configured to deploy this app from the `todo-fastapi-mongo` directory.
+- `Build Command`: `pip install -r requirements.txt`
+- `Start Command`: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- Environment variables:
+  - `MONGO_URI` (MongoDB Atlas URI)
+  - `MONGO_DB_NAME` (`todo_app` by default)
 
-1. Push your code to GitHub.
-2. In Render, click **New +** -> **Blueprint**.
-3. Connect your GitHub repo and select this repository.
-4. Render will detect `render.yaml` and create the web service.
-5. In Render environment variables, set:
-   - `MONGO_URI` to your MongoDB connection string (MongoDB Atlas recommended)
-   - Keep `MONGO_DB_NAME` as `todo_app` (or change as needed)
-6. Deploy and open your Render URL.
-
-If you do not use Blueprint, create a regular Web Service with:
-- Root Directory: `todo-fastapi-mongo`
-- Build Command: `pip install -r requirements.txt`
-- Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-
+`render.yaml` is included at repo root and ready for Render.
