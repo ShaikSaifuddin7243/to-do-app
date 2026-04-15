@@ -1,98 +1,69 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FocusFlow Planner</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/static/style.css" />
-  </head>
-  <body>
-    <div class="aurora"></div>
-    <main class="layout">
-      <section class="panel composer">
-        <header class="title-block">
-          <p class="kicker">FocusFlow</p>
-          <h1>Plan It. Prioritize It. Finish It.</h1>
-          <p class="subtitle">Beautiful task management with scheduling, reminders, and repeat cycles.</p>
-        </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FocusFlow Planner</title>
 
-        <form id="todoForm" class="todo-form">
-          <input id="titleInput" type="text" placeholder="Task title" maxlength="140" required />
-          <textarea id="descriptionInput" placeholder="Notes or details" maxlength="500"></textarea>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/styles.css"/>
+</head>
 
-          <div class="field-grid">
-            <label>
-              Priority
-              <select id="priorityInput">
-                <option value="high">High</option>
-                <option value="medium" selected>Medium</option>
-                <option value="low">Low</option>
-              </select>
-            </label>
+<body>
+  <div class="aurora"></div>
 
-            <label>
-              Due Date & Time
-              <input id="dueAtInput" type="datetime-local" />
-            </label>
+  <main class="layout">
 
-            <label>
-              Reminder
-              <input id="reminderAtInput" type="datetime-local" />
-            </label>
+    <!-- LEFT PANEL -->
+    <section class="panel composer">
+      <h1>FocusFlow</h1>
 
-            <label>
-              Repeat
-              <select id="repeatRuleInput">
-                <option value="none" selected>No Repeat</option>
-                <option value="daily">Daily</option>
-                <option value="weekly">Weekly</option>
-                <option value="monthly">Monthly</option>
-              </select>
-            </label>
-          </div>
+      <form id="todoForm">
+        <input id="titleInput" placeholder="Task title" required/>
+        <textarea id="descriptionInput" placeholder="Description"></textarea>
 
-          <div class="form-actions">
-            <button id="submitBtn" type="submit">Add Task</button>
-            <button id="cancelEditBtn" class="ghost hidden" type="button">Cancel Edit</button>
-          </div>
-        </form>
-      </section>
+        <select id="priorityInput">
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
 
-      <section class="panel list-panel">
-        <header class="toolbar">
-          <div class="filters" role="group" aria-label="Task filters">
-            <button data-filter="all" class="filter-btn active">All</button>
-            <button data-filter="active" class="filter-btn">Active</button>
-            <button data-filter="completed" class="filter-btn">Completed</button>
-          </div>
+        <input id="dueAtInput" type="datetime-local"/>
+        <input id="reminderAtInput" type="datetime-local"/>
 
-          <div class="sorters">
-            <select id="sortByInput">
-              <option value="created_at" selected>Sort: Newest</option>
-              <option value="due_at">Sort: Due Date</option>
-              <option value="priority">Sort: Priority</option>
-            </select>
-            <select id="sortOrderInput">
-              <option value="desc" selected>Descending</option>
-              <option value="asc">Ascending</option>
-            </select>
-          </div>
-        </header>
+        <select id="repeatRuleInput">
+          <option value="none">No Repeat</option>
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+        </select>
 
-        <div class="search-row">
-          <input id="searchInput" type="search" placeholder="Search tasks" maxlength="140" />
-          <button id="clearCompletedBtn" class="ghost" type="button">Clear Completed</button>
-        </div>
+        <button id="submitBtn">Add Task</button>
+        <button id="cancelEditBtn" class="hidden" type="button">Cancel</button>
+      </form>
+    </section>
 
-        <section id="stats" class="stats">0 total • 0 active • 0 completed • 0 reminders today</section>
-        <ul id="todoList" class="todo-list"></ul>
-        <p id="emptyState" class="empty-state hidden">No tasks yet for this view.</p>
-      </section>
-    </main>
+    <!-- RIGHT PANEL -->
+    <section class="panel">
 
-    <script src="/static/app.js" defer></script>
-  </body>
+      <div class="toolbar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+
+      <input id="searchInput" placeholder="Search tasks"/>
+
+      <p id="stats">0 tasks</p>
+
+      <ul id="todoList"></ul>
+
+      <p id="emptyState" class="hidden">No tasks yet</p>
+
+    </section>
+
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
 </html>
